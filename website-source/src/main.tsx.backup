@@ -1,0 +1,96 @@
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
+
+import { createRoot } from 'react-dom/client';
+
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+} from 'react-router-dom';
+
+// API
+import { ORG_ID, publicData } from './api';
+
+// Global CSS
+import './styles.css';
+
+// Public Layout
+import { PublicLayout } from './components/PublicLayout';
+
+// Public Pages
+import { Home } from './pages/Home';
+import { Properties } from './pages/Properties';
+import { PropertyDetail } from './pages/PropertyDetail';
+
+import { CivilWorks } from './pages/CivilWorks';
+import { CivilWorkDetail } from './pages/CivilWorkDetail';
+
+import { ConstructionWorks } from './pages/ConstructionWorks';
+import { ConstructionWorkDetail } from './pages/ConstructionWorkDetail';
+
+import { InteriorDesigns } from './pages/InteriorDesigns';
+import { InteriorDesignDetail } from './pages/InteriorDesignDetail';
+
+import { LiftDesigns } from './pages/LiftDesigns';
+import { LiftDesignDetail } from './pages/LiftDesignDetail';
+
+import {
+  CustomPages,
+  CustomPageDetail,
+} from './pages/CustomPages';
+
+import { About } from './pages/About';
+import { Gallery } from './pages/Gallery';
+import { Contact } from './pages/Contact';
+import { CustomContentPage } from './pages/CustomContentPage';
+import { FoundationSite } from './pages/FoundationSite';
+
+// Admin Pages
+import { FoundationAdmin } from './admin/FoundationAdmin';
+import { Login } from './admin/Login';
+import { AdminLayout } from './admin/AdminLayout';
+import { SuperAdmin } from './admin/SuperAdmin';
+import { OrgDashboard } from './admin/OrgDashboard';
+import { ManageItems } from './admin/ManageItems';
+import { PropertyMedia } from './admin/PropertyMedia';
+import { ManageContent } from './admin/ManageContent';
+import { GalleryAdmin } from './admin/GalleryAdmin';
+import { Inquiries } from './admin/Inquiries';
+import { CustomPagesAdmin } from './admin/CustomPagesAdmin';
+import { CustomPageMedia } from './admin/CustomPageMedia';
+
+// ======================================
+// SITE CONTEXT
+// ======================================
+
+export const SiteContext = createContext<any>(null);
+
+export const useSite = () => useContext(SiteContext);
+
+// ======================================
+// PUBLIC WEBSITE
+// ======================================
+
+function Site() {
+
+  const [data, setData] = useState<any>();
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+
+    if (!ORG_ID) {
+      setError(
+        'VITE_ORGANIZATION_ID is not configured'
+      );
+      return;
+    }
+
+    publicData()
+      .then(setData)
+      .catch((reason) => {
+        setError(

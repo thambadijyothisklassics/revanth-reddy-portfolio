@@ -1,0 +1,1131 @@
+/* Base listing and detail layout (restored where absent in supplied CSS). */
+.custom-page-wrap, .custom-page-wrap * { box-sizing: border-box; }
+.custom-hero { position: relative; isolation: isolate; overflow: hidden; }
+.custom-hero::before { content: ""; position: absolute; top: -120px; right: -50px; border-radius: 50%; z-index: -1; pointer-events: none; }
+.custom-hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: linear-gradient(to right,#ff9933 33.33%,#fff 33.33%,#fff 66.66%,#138808 66.66%); }
+.custom-hero span { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+.custom-hero h1 { margin: 18px 0; line-height: 1.15; }
+.custom-hero p { margin: 0; }
+.custom-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.custom-toolbar input { width: 100%; max-width: 420px; font: inherit; background: #fff; }
+.custom-categories { display: flex; flex-wrap: wrap; gap: 10px; }
+.custom-categories button { background: #fff; border: 1px solid #dbe5dc; font: inherit; font-weight: 650; cursor: pointer; }
+.custom-card { min-width: 0; }
+.custom-card-picture { display: flex; position: relative; align-items: center; justify-content: center; }
+.custom-card-picture img { display: block; }
+.custom-card > div:not(.custom-card-picture) { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.custom-card h2, .custom-card p { margin: 0; overflow-wrap: anywhere; }
+.custom-card-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.custom-card-facts span { padding: 6px 9px; border-radius: 6px; font-size: 12px; }
+.custom-link, .custom-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.custom-empty { text-align: center; color: #536677; }
+.custom-heading { margin: 24px 0 32px; }
+.custom-heading h1 { color: #142c42; font-size: clamp(30px,4vw,48px); margin: 12px 0; }
+.custom-heading small { color: #138808; font-weight: 700; }
+.custom-heading p { color: #536677; line-height: 1.8; }
+.custom-meta { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0; }
+.custom-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.custom-heading button, .custom-inquiry-aside button, .custom-modal form button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #153c30; color: white; border: 0; border-radius: 8px; padding: 12px 18px; font: inherit; cursor: pointer; }
+
+.custom-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.custom-detail-grid > * {
+  min-width: 0;
+}
+
+/* ==========================================
+   MAIN GALLERY IMAGE
+========================================== */
+
+.custom-main-img {
+  border-radius: 20px;
+  border: 1px solid #e2e9e0;
+  background: #f1f6ed;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-main-img img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ==========================================
+   IMAGE THUMBNAILS
+========================================== */
+
+.custom-thumbs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 15px;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #a6cba1 #f1f6ed;
+}
+
+.custom-thumbs button {
+  flex: 0 0 100px;
+  height: 76px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background: #f1f6ed;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.custom-thumbs button:hover {
+  border-color: #ff9933;
+}
+
+.custom-thumbs button.selected {
+  border-color: #138808;
+}
+
+/* =========================================
+   PUBLIC SERVICES - HEADER DESIGN
+========================================= */
+
+.custom-page-wrap {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding: 45px 0 80px;
+}
+
+/* HERO BANNER */
+
+.custom-page-wrap .custom-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 45px;
+  margin-bottom: 30px;
+  border-radius: 24px;
+  background: linear-gradient(
+    120deg,
+    #102f25,
+    #235c40
+  );
+  color: #ffffff;
+}
+
+.custom-page-wrap .custom-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%
+  );
+}
+
+.custom-page-wrap .custom-hero > span {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffb66d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.custom-page-wrap .custom-hero h1 {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.custom-page-wrap .custom-hero p {
+  max-width: 950px;
+  margin: 0;
+  color: #e0eee4;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* SEARCH TOOLBAR */
+
+.custom-page-wrap .custom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  background: #f3f7f0;
+  border: 1px solid #dce7d8;
+  border-radius: 16px;
+}
+
+.custom-page-wrap .custom-toolbar b {
+  color: #153c30;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.custom-page-wrap .custom-toolbar input {
+  box-sizing: border-box;
+  width: 340px;
+  max-width: 100%;
+  padding: 14px 20px;
+  border: 1px solid #cbd9ca;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #153c30;
+  font-size: 14px;
+  outline: none;
+}
+
+.custom-page-wrap .custom-toolbar input:focus {
+  border-color: #138808;
+  box-shadow: 0 0 0 3px rgba(19, 136, 8, 0.08);
+}
+
+/* CATEGORY FILTER BUTTONS */
+
+.custom-page-wrap .custom-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 32px;
+}
+
+.custom-page-wrap .custom-categories button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 42px;
+  padding: 12px 20px;
+  border: 1px solid #d5e1d1;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #153c30;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.custom-page-wrap .custom-categories button:hover {
+  background: #edf5e9;
+  border-color: #138808;
+  color: #138808;
+}
+
+.custom-page-wrap .custom-categories button.selected {
+  background: #153c30;
+  border-color: #153c30;
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(21, 60, 48, 0.15);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+  .custom-page-wrap {
+    width: calc(100% - 32px);
+    padding-top: 25px;
+  }
+
+  .custom-page-wrap .custom-hero {
+    padding: 30px 24px;
+    border-radius: 18px;
+  }
+
+  .custom-page-wrap .custom-hero h1 {
+    font-size: 28px;
+  }
+
+  .custom-page-wrap .custom-hero p {
+    font-size: 14px;
+  }
+
+  .custom-page-wrap .custom-toolbar {
+    padding: 16px;
+  }
+
+  .custom-page-wrap .custom-toolbar input {
+    width: 100%;
+  }
+
+  .custom-page-wrap .custom-categories {
+    gap: 8px;
+  }
+
+  .custom-page-wrap .custom-categories button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   PUBLIC SERVICES - COMPLETE CARD DESIGN
+========================================== */
+
+.custom-page-wrap,
+.custom-page-wrap * {
+  box-sizing: border-box;
+}
+
+.custom-page-wrap {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding: 45px 0 80px;
+}
+
+/* CARD GRID */
+
+.custom-page-wrap .custom-grid,
+.custom-page-wrap .custom-grid.compact {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 28px;
+  width: 100%;
+  margin: 32px 0 0;
+  padding: 0;
+}
+
+/* CARD CONTAINER */
+
+.custom-page-wrap .custom-grid > .custom-card {
+  --accent: #138808;
+
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  border-radius: 26px;
+  box-shadow: 0 8px 24px rgba(21, 60, 48, 0.08);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* CONGRESS THEME BORDERS */
+
+.custom-page-wrap .custom-card:nth-child(3n + 1) {
+  --accent: #ff9933;
+}
+
+.custom-page-wrap .custom-card:nth-child(3n + 2) {
+  --accent: #aebfa9;
+}
+
+.custom-page-wrap .custom-card:nth-child(3n + 3) {
+  --accent: #138808;
+}
+
+/* CARD HOVER */
+
+.custom-page-wrap .custom-grid > .custom-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(21, 60, 48, 0.16);
+}
+
+/* ==========================================
+   FIX LARGE IMAGE SIZE
+========================================== */
+
+.custom-page-wrap .custom-grid .custom-card-picture {
+  position: relative;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 235px !important;
+  min-height: 235px !important;
+  max-height: 235px !important;
+  flex: 0 0 235px;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #edf3e9;
+  border-radius: 0;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* IMAGE */
+
+.custom-page-wrap .custom-grid .custom-card-picture img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 235px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+
+.custom-page-wrap .custom-card:hover .custom-card-picture img {
+  transform: scale(1.05);
+}
+
+/* IMAGE PLACEHOLDER */
+
+.custom-page-wrap .custom-card-picture > svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 55px;
+  height: 55px;
+  color: #138808;
+  transform: translate(-50%, -50%);
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.custom-page-wrap .custom-grid .custom-card > div {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+}
+
+/* CARD HEADING */
+
+.custom-page-wrap .custom-card h2 {
+  min-height: 52px;
+  margin: 0 0 12px;
+  color: #153c30;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* CARD DESCRIPTION */
+
+.custom-page-wrap .custom-card > div > p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  min-height: 72px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  color: #65736a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   CARD DETAILS
+========================================== */
+
+.custom-page-wrap .custom-card-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid #e0e9dc;
+  border-bottom: 1px solid #e0e9dc;
+}
+
+.custom-page-wrap .custom-card-facts span {
+  display: block;
+  padding: 0;
+  color: #65736a;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.custom-page-wrap .custom-card-facts b {
+  color: #153c30;
+  font-weight: 700;
+}
+
+/* ==========================================
+   EXPLORE INITIATIVE BUTTON
+========================================== */
+
+.custom-page-wrap .custom-card .custom-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding: 14px 18px;
+  border: 1px solid #d7e5d2;
+  border-radius: 12px;
+  background: #f0f7ed;
+  color: #138808;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-page-wrap .custom-card .custom-link:hover {
+  background: #153c30;
+  border-color: #153c30;
+  color: #ffffff;
+}
+
+.custom-page-wrap .custom-link svg {
+  flex-shrink: 0;
+}
+
+/* EMPTY RESULTS */
+
+.custom-page-wrap .custom-empty {
+  padding: 45px 24px;
+  margin-top: 25px;
+  border: 1px dashed #aebfa9;
+  border-radius: 20px;
+  background: #f0f5ed;
+  color: #65736a;
+  text-align: center;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .custom-page-wrap .custom-grid,
+  .custom-page-wrap .custom-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+  .custom-page-wrap {
+    width: calc(100% - 32px);
+    padding: 25px 0 50px;
+  }
+
+  .custom-page-wrap .custom-grid,
+  .custom-page-wrap .custom-grid.compact {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto;
+    gap: 22px;
+  }
+
+  .custom-page-wrap .custom-grid > .custom-card {
+    border-radius: 22px;
+  }
+
+  .custom-page-wrap .custom-grid .custom-card-picture {
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+    flex-basis: 220px;
+  }
+
+  .custom-page-wrap .custom-grid .custom-card-picture img {
+    max-height: 220px !important;
+  }
+
+  .custom-page-wrap .custom-grid .custom-card > div {
+    padding: 20px;
+  }
+
+  .custom-page-wrap .custom-card h2 {
+    font-size: 19px;
+    min-height: 0;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+.custom-page-wrap .custom-card a:focus-visible {
+  outline: 2px solid #138808;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .custom-page-wrap .custom-card,
+  .custom-page-wrap .custom-card-picture img,
+  .custom-page-wrap .custom-link {
+    transition: none;
+  }
+
+  .custom-page-wrap .custom-card:hover,
+  .custom-page-wrap .custom-card:hover img {
+    transform: none;
+  }
+
+}
+
+/* ==========================================
+   PUBLIC SERVICES - HOMEPAGE MATCHING DESIGN
+========================================== */
+
+.public-services-background {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(
+    115deg,
+    #f3f0e5 0%,
+    #edf2e9 50%,
+    #f5f8f3 100%
+  );
+}
+
+.public-services-listing,
+.public-services-listing * {
+  box-sizing: border-box;
+}
+
+.public-services-listing {
+  width: min(100% - 48px, 1320px);
+  margin: 0 auto;
+  padding: 45px 0 75px;
+}
+
+/* ==========================================
+   HERO BANNER
+========================================== */
+
+.public-services-listing .custom-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 40px;
+  margin-bottom: 28px;
+  border-radius: 24px;
+  background: linear-gradient(
+    120deg,
+    #102f25,
+    #235c40
+  );
+  color: #ffffff;
+}
+
+.public-services-listing .custom-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%
+  );
+}
+
+.public-services-listing .custom-hero > span {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #ffb66d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.public-services-listing .custom-hero h1 {
+  margin: 0 0 15px;
+  color: #ffffff;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.public-services-listing .custom-hero p {
+  max-width: 900px;
+  margin: 0;
+  color: #e0eee4;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   SEARCH TOOLBAR
+========================================== */
+
+.public-services-listing .custom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  border: 1px solid #d7e3d3;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.public-services-listing .custom-toolbar b {
+  color: #153c30;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.public-services-listing .custom-toolbar input {
+  width: 330px;
+  max-width: 100%;
+  padding: 13px 18px;
+  border: 1px solid #cbd9ca;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #153c30;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.public-services-listing .custom-toolbar input:focus {
+  border-color: #138808;
+  box-shadow: 0 0 0 3px rgba(19, 136, 8, 0.08);
+}
+
+/* ==========================================
+   CATEGORY FILTERS
+========================================== */
+
+.public-services-listing .custom-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 35px;
+}
+
+.public-services-listing .custom-categories button {
+  width: auto;
+  min-height: 40px;
+  padding: 11px 18px;
+  border: 1px solid #ceddc8;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #153c30;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.public-services-listing .custom-categories button:hover {
+  border-color: #138808;
+  color: #138808;
+  background: #f1f7ed;
+}
+
+.public-services-listing .custom-categories button.selected {
+  border-color: #153c30;
+  background: #153c30;
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(21, 60, 48, 0.15);
+}
+
+/* ==========================================
+   THREE COLUMN CARD GRID
+========================================== */
+
+.public-services-listing .ps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 26px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================
+   CARD CONTAINER
+========================================== */
+
+.public-services-listing .ps-card {
+  --ps-accent: #138808;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 2px solid var(--ps-accent);
+  border-radius: 28px;
+
+  box-shadow: 0 7px 22px rgba(21, 60, 48, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* SAFFRON BORDER */
+
+.public-services-listing .ps-card:nth-child(3n + 1) {
+  --ps-accent: #ff9933;
+}
+
+/* WHITE SAGE BORDER */
+
+.public-services-listing .ps-card:nth-child(3n + 2) {
+  --ps-accent: #aebfa9;
+}
+
+/* GREEN BORDER */
+
+.public-services-listing .ps-card:nth-child(3n + 3) {
+  --ps-accent: #138808;
+}
+
+.public-services-listing .ps-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(21, 60, 48, 0.13);
+}
+
+/* ==========================================
+   CARD IMAGE
+========================================== */
+
+.public-services-listing .ps-card-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  flex: 0 0 220px;
+  overflow: hidden;
+  background: #e5ede2;
+  border-bottom: 2px solid var(--ps-accent);
+  text-decoration: none;
+}
+
+.public-services-listing .ps-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.public-services-listing .ps-card:hover .ps-card-image img {
+  transform: scale(1.045);
+}
+
+.public-services-listing .ps-card-image > svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #138808;
+  transform: translate(-50%, -50%);
+}
+
+/* ==========================================
+   CATEGORY LABEL ON IMAGE
+========================================== */
+
+.public-services-listing .ps-category {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+  max-width: calc(100% - 30px);
+  padding: 7px 10px;
+  border-left: 3px solid var(--ps-accent);
+  border-radius: 5px;
+  background: #153c30;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.public-services-listing .ps-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 22px;
+  background: #ffffff;
+}
+
+/* CATEGORY AND LOCATION META */
+
+.public-services-listing .ps-meta {
+  margin-bottom: 5px;
+  color: #778899;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* CARD TITLE */
+
+.public-services-listing .ps-card-title {
+  margin: 0 0 10px;
+  color: #102c43;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* PUBLIC INITIATIVE GREEN TEXT */
+
+.public-services-listing .ps-initiative {
+  margin: 0 0 18px;
+  color: #138808;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* DIVIDER */
+
+.public-services-listing .ps-divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 12px;
+  background: #e0e8e1;
+}
+
+/* LOCATION */
+
+.public-services-listing .ps-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: #718394;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.public-services-listing .ps-location svg {
+  flex-shrink: 0;
+  color: #138808;
+}
+
+/* DESCRIPTION */
+
+.public-services-listing .ps-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 44px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  color: #728077;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ADDITIONAL FIELDS */
+
+.public-services-listing .ps-extra {
+  margin-bottom: 10px;
+  color: #728077;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.public-services-listing .ps-extra b {
+  color: #153c30;
+}
+
+/* ==========================================
+   EXPLORE INITIATIVE LINK
+========================================== */
+
+.public-services-listing .ps-explore {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #138808;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.public-services-listing .ps-explore svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.public-services-listing .ps-explore:hover {
+  color: #0c6106;
+}
+
+.public-services-listing .ps-explore:hover svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .public-services-listing .ps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+  .public-services-listing {
+    width: calc(100% - 32px);
+    padding: 25px 0 50px;
+  }
+
+  .public-services-listing .custom-hero {
+    padding: 30px 22px;
+    border-radius: 18px;
+  }
+
+  .public-services-listing .custom-hero h1 {
+    font-size: 27px;
+  }
+
+  .public-services-listing .custom-hero p {
+    font-size: 14px;
+  }
+
+  .public-services-listing .custom-toolbar {
+    padding: 16px;
+  }
+
+  .public-services-listing .custom-toolbar input {
+    width: 100%;
+  }
+
+  .public-services-listing .custom-categories {
+    gap: 8px;
+  }
+
+  .public-services-listing .custom-categories button {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .public-services-listing .ps-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 22px;
+  }
+
+  .public-services-listing .ps-card {
+    border-radius: 24px;
+  }
+
+  .public-services-listing .ps-card-image {
+    height: 220px;
+    min-height: 220px;
+    flex-basis: 220px;
+  }
+
+  .public-services-listing .ps-card-body {
+    padding: 20px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+.public-services-listing a:focus-visible,
+.public-services-listing button:focus-visible {
+  outline: 2px solid #138808;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .public-services-listing .ps-card,
+  .public-services-listing .ps-card-image img,
+  .public-services-listing .ps-explore svg {
+    transition: none;
+  }
+
+  .public-services-listing .ps-card:hover,
+  .public-services-listing .ps-card:hover img,
+  .public-services-listing .ps-explore:hover svg {
+    transform: none;
+  }
+
+}

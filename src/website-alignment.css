@@ -1,0 +1,622 @@
+/* ==================================================
+   GLOBAL WEBSITE ALIGNMENT
+   Revanth Reddy Portfolio
+   Orange | White | Green
+================================================== */
+
+/* GLOBAL LAYOUT VARIABLES */
+
+:root {
+  --website-max-width: 1440px;
+  --website-padding: 40px;
+  --website-section-spacing: 60px;
+  --website-card-gap: 24px;
+  --website-green: #138808;
+  --website-orange: #ff9933;
+}
+
+/* ==================================================
+   PUBLIC WEBSITE CONTAINERS
+================================================== */
+
+.congress-hero__container,
+.site-builder-section .site-builder-inner,
+.public-showcase .ps-shell,
+.public-services-listing,
+.site-standalone-gallery-content,
+.rr-about .rr-about-container,
+.pm-contact .pm-contact-container,
+.portfolio-footer .portfolio-footer__wrap {
+  box-sizing: border-box !important;
+
+  width: 100% !important;
+  max-width: var(--website-max-width) !important;
+
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  padding-left: var(--website-padding) !important;
+  padding-right: var(--website-padding) !important;
+
+  min-width: 0;
+}
+
+/* ==================================================
+   NAVBAR ALIGNMENT
+================================================== */
+
+.org-public-header {
+  box-sizing: border-box !important;
+
+  width: 100% !important;
+
+  padding-left: max(
+    var(--website-padding),
+    calc(
+      (100% - var(--website-max-width)) / 2
+      + var(--website-padding)
+    )
+  ) !important;
+
+  padding-right: max(
+    var(--website-padding),
+    calc(
+      (100% - var(--website-max-width)) / 2
+      + var(--website-padding)
+    )
+  ) !important;
+}
+
+/* ==================================================
+   HOMEPAGE HERO SECTION
+================================================== */
+
+.congress-hero {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.congress-hero .congress-hero__container {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+
+  align-items: center;
+
+  gap: 45px !important;
+
+  padding-top: 55px !important;
+  padding-bottom: 55px !important;
+}
+
+.congress-hero__content,
+.congress-hero__visual {
+  min-width: 0;
+}
+
+.congress-hero__portrait {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ==================================================
+   ABOUT AND RECENT ACTIVITIES
+   HOMEPAGE SECTIONS
+================================================== */
+
+.site-builder-section.site-builder-section {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding-top: var(--website-section-spacing) !important;
+  padding-bottom: var(--website-section-spacing) !important;
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-builder-section .site-builder-inner {
+  gap: 48px !important;
+  align-items: center;
+}
+
+.site-builder-section.site-builder-has-image
+.site-builder-inner {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr)) !important;
+}
+
+.site-builder-section .site-builder-image,
+.site-builder-section .site-builder-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.site-builder-section .site-builder-image > img {
+  display: block;
+
+  width: 100% !important;
+  height: clamp(300px, 30vw, 440px) !important;
+
+  object-fit: cover;
+
+  border-radius: 22px;
+}
+
+.site-builder-section .site-builder-copy h2 {
+  overflow-wrap: anywhere;
+}
+
+.site-builder-section .site-builder-body {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   HOMEPAGE PUBLIC SERVICES SHOWCASE
+================================================== */
+
+.public-showcase {
+  width: 100%;
+
+  padding-top: var(--website-section-spacing) !important;
+  padding-bottom: var(--website-section-spacing) !important;
+
+  box-sizing: border-box;
+}
+
+.public-showcase .ps-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr) !important;
+
+  gap: var(--website-card-gap) !important;
+
+  align-items: start;
+}
+
+.public-showcase .ps-list,
+.public-showcase .ps-card {
+  min-width: 0;
+  width: 100%;
+}
+
+.public-showcase .ps-photo {
+  width: 100%;
+  overflow: hidden;
+}
+
+.public-showcase .ps-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==================================================
+   HOMEPAGE SHOWCASE CARDS
+================================================== */
+
+.unshow__grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: var(--website-card-gap) !important;
+  grid-auto-rows: 1fr;
+}
+
+.unshow__card {
+  min-width: 0;
+  height: 100%;
+}
+
+/* ==================================================
+   PUBLIC SERVICES PAGE
+================================================== */
+
+.public-services-background {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.public-services-listing {
+  padding-top: 40px !important;
+  padding-bottom: var(--website-section-spacing) !important;
+}
+
+.public-services-listing .custom-hero {
+  width: 100% !important;
+  max-width: 100% !important;
+
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+
+  box-sizing: border-box;
+}
+
+.public-services-listing .ps-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) !important;
+
+  gap: var(--website-card-gap) !important;
+  grid-auto-rows: 1fr;
+}
+
+.public-services-listing .ps-card {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  box-sizing: border-box;
+}
+
+.public-services-listing .ps-card-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.public-services-listing .ps-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==================================================
+   PHOTO GALLERY PAGE
+================================================== */
+
+.site-standalone-gallery-content {
+  padding-top: var(--website-section-spacing) !important;
+  padding-bottom: var(--website-section-spacing) !important;
+}
+
+.site-standalone-gallery-content .pg-media-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+.site-standalone-gallery-content .listing-gallery-section {
+  width: 100%;
+
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-standalone-gallery-content .listing-gallery-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) !important;
+
+  gap: var(--website-card-gap) !important;
+  grid-auto-rows: 1fr;
+}
+
+.site-standalone-gallery-content .listing-gallery-tile {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  margin: 0;
+}
+
+.site-standalone-gallery-content
+.professional-gallery-image {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+
+.site-standalone-gallery-content
+.professional-gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==================================================
+   ABOUT PAGE
+================================================== */
+
+.rr-about {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rr-about .rr-about-container {
+  min-width: 0;
+}
+
+.rr-about .rr-biography {
+  gap: 45px !important;
+}
+
+.rr-about .rr-biography > * {
+  min-width: 0;
+}
+
+.rr-about img {
+  max-width: 100%;
+}
+
+/* ==================================================
+   PREMIUM MINIMAL CONTACT PAGE
+================================================== */
+
+.pm-contact {
+  box-sizing: border-box;
+  width: 100%;
+
+  padding-top: var(--website-section-spacing) !important;
+  padding-bottom: var(--website-section-spacing) !important;
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.pm-contact .pm-contact-header {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pm-contact .pm-contact-info-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: var(--website-card-gap) !important;
+}
+
+.pm-contact .pm-contact-form-card {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 100%;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding: 35px 40px !important;
+}
+
+.pm-contact .pm-form-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 24px !important;
+}
+
+.pm-contact .pm-form-field {
+  min-width: 0;
+}
+
+.pm-contact .pm-form-field input,
+.pm-contact .pm-form-field select,
+.pm-contact .pm-form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ==================================================
+   FOOTER ALIGNMENT
+================================================== */
+
+footer.portfolio-footer {
+  width: 100%;
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+
+  box-sizing: border-box;
+}
+
+.portfolio-footer .portfolio-footer__wrap {
+  padding-top: 48px !important;
+  padding-bottom: 28px !important;
+}
+
+.portfolio-footer .portfolio-footer__grid {
+  gap: 30px !important;
+  align-items: center;
+}
+
+.portfolio-footer .portfolio-footer__bottom {
+  width: 100%;
+
+  margin-top: 35px !important;
+  padding-top: 22px !important;
+}
+
+/* ==================================================
+   TABLET RESPONSIVE
+================================================== */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --website-padding: 28px;
+    --website-section-spacing: 48px;
+    --website-card-gap: 20px;
+  }
+
+  .congress-hero .congress-hero__container {
+    gap: 30px !important;
+  }
+
+  .site-builder-section .site-builder-inner {
+    gap: 30px !important;
+  }
+
+  .public-services-listing .ps-grid,
+  .site-standalone-gallery-content .listing-gallery-grid,
+  .unshow__grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .pm-contact .pm-contact-form-card {
+    padding: 30px !important;
+  }
+
+  .portfolio-footer .portfolio-footer__wrap {
+    padding-top: 35px !important;
+    padding-bottom: 25px !important;
+  }
+}
+
+/* ==================================================
+   MOBILE RESPONSIVE
+================================================== */
+
+@media (max-width: 768px) {
+
+  :root {
+    --website-padding: 20px;
+    --website-section-spacing: 35px;
+    --website-card-gap: 18px;
+  }
+
+  /* Hero */
+
+  .congress-hero .congress-hero__container {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    gap: 30px !important;
+
+    padding-top: 35px !important;
+    padding-bottom: 35px !important;
+  }
+
+  /* Homepage content sections */
+
+  .site-builder-section.site-builder-has-image
+  .site-builder-inner {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    gap: 28px !important;
+  }
+
+  .site-builder-section .site-builder-image {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    order: 0 !important;
+  }
+
+  .site-builder-section .site-builder-copy {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    order: 1 !important;
+  }
+
+  .site-builder-section .site-builder-image > img {
+    height: clamp(240px, 60vw, 360px) !important;
+  }
+
+  /* Public Services showcase */
+
+  .public-showcase .ps-grid {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+  }
+
+  /* About page */
+
+  .rr-about .rr-biography {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    gap: 28px !important;
+  }
+
+  /* Contact page */
+
+  .pm-contact .pm-contact-form-card {
+    padding: 25px !important;
+  }
+
+  /* Footer */
+
+  .portfolio-footer .portfolio-footer__wrap {
+    padding-top: 30px !important;
+    padding-bottom: 22px !important;
+  }
+}
+
+/* ==================================================
+   SMALL MOBILE RESPONSIVE
+================================================== */
+
+@media (max-width: 600px) {
+
+  .public-services-listing .ps-grid,
+  .site-standalone-gallery-content .listing-gallery-grid,
+  .unshow__grid,
+  .pm-contact .pm-contact-info-grid,
+  .pm-contact .pm-form-grid {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+  }
+
+  .site-standalone-gallery-content
+  .professional-gallery-image {
+    height: 240px;
+  }
+
+  .pm-contact .pm-contact-form-card {
+    padding: 22px 18px !important;
+  }
+
+  .portfolio-footer .portfolio-footer__grid {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    gap: 22px !important;
+  }
+
+  .portfolio-footer .portfolio-footer__bottom {
+    flex-direction: column !important;
+    text-align: center;
+
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  :root {
+    --website-padding: 16px;
+    --website-section-spacing: 30px;
+    --website-card-gap: 16px;
+  }
+
+  .pm-contact .pm-contact-form-card {
+    padding: 20px 16px !important;
+  }
+
+  .site-builder-section .site-builder-image > img {
+    height: 250px !important;
+  }
+}
+
+/* ==================================================
+   END GLOBAL WEBSITE ALIGNMENT
+================================================== */
