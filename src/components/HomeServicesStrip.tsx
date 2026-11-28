@@ -1,13 +1,4 @@
-﻿import { useEffect, useState } from 'react';
-
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Pause,
-  Play,
-  Image as ImageIcon,
-} from 'lucide-react';
+﻿import { useEffect, useRef, useState } from 'react';
 
 type Props = {
   services?: string[];
@@ -17,15 +8,13 @@ type Props = {
 };
 
 const EMPTY: string[] = [];
-
 const PHOTOS: Record<string, string> = {};
 
-/* ==========================================
-   PROFESSIONAL PUBLIC SERVICES STYLES
-   Orange | White | Green
-========================================== */
+const CSS = String.raw`
 
-const CSS = `
+/* ==========================================
+   PUBLIC SERVICES - DESKTOP DESIGN
+========================================== */
 
 .public-showcase,
 .public-showcase * {
@@ -33,216 +22,136 @@ const CSS = `
 }
 
 .public-showcase {
-  --ps-orange: #ff9933;
-  --ps-green: #138808;
-  --ps-white: #ffffff;
-  --ps-text: #333333;
-  --ps-muted: #666666;
-
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-
-  padding: 65px 0;
-
   background: linear-gradient(
-    120deg,
+    115deg,
     #fff3e6,
     #ffffff,
     #eaf5e8
   );
-
+  color: #26332b;
+  padding: clamp(48px, 6vw, 90px) 0;
   font-family: inherit;
 }
 
-/* MAIN CONTAINER */
-
 .public-showcase .ps-shell {
-  width: 100%;
-  max-width: 1440px;
-
+  width: min(1200px, 92%);
   margin: 0 auto;
-  padding: 0 40px;
-}
-
-/* SECTION HEADER */
-
-.public-showcase .ps-header {
-  max-width: 950px;
-  margin-bottom: 35px;
 }
 
 .public-showcase .ps-kicker {
-  color: #a65300;
-
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 2px;
+  color: #a65d15;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
-
   margin: 0 0 14px;
 }
 
 .public-showcase .ps-heading {
-  color: #138808;
-
-  font-size: clamp(30px, 3.2vw, 46px);
-  font-weight: 800;
+  font-size: clamp(30px, 3.5vw, 42px);
   line-height: 1.2;
-  letter-spacing: -0.8px;
-
+  letter-spacing: -0.7px;
   margin: 0;
+  color: #138808;
+  font-weight: 800;
 }
 
-/* TRICOLOUR ACCENT */
-
-.public-showcase .ps-accent {
-  width: 90px;
-  height: 4px;
-
-  margin: 20px 0;
-
-  border-radius: 5px;
-
+.public-showcase .ps-heading::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin-top: 20px;
   background: linear-gradient(
     to right,
     #ff9933 33.33%,
-    #e5e5e5 33.33%,
-    #e5e5e5 66.66%,
+    #dddddd 33.33%,
+    #dddddd 66.66%,
     #138808 66.66%
   );
 }
 
 .public-showcase .ps-intro {
-  color: #555555;
-
-  font-size: 16px;
-  line-height: 1.8;
-
-  max-width: 850px;
-  margin: 0;
+  color: #58685e;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 18px 0 32px;
 }
-
-/* ==========================================
-   TWO COLUMN LAYOUT
-========================================== */
 
 .public-showcase .ps-grid {
   display: grid;
-
   grid-template-columns:
-    minmax(0, 0.85fr)
+    minmax(0, .85fr)
     minmax(0, 1.15fr);
-
-  gap: 30px;
+  gap: 26px;
   align-items: start;
-
-  width: 100%;
 }
-
-/* ==========================================
-   LEFT SIDE SERVICES LIST
-========================================== */
 
 .public-showcase .ps-list {
   display: grid;
-  gap: 12px;
-
-  min-width: 0;
-  width: 100%;
+  gap: 10px;
 }
 
 .public-showcase .ps-item {
   display: flex;
   align-items: center;
-  gap: 15px;
-
+  gap: 14px;
   width: 100%;
-  min-height: 62px;
-
-  padding: 16px 20px;
-
-  background: #ffffff;
-  color: #333333;
-
-  border: 1px solid #dce8d8;
-  border-left: 3px solid #ff9933;
-  border-radius: 12px;
-
+  min-height: 60px;
   text-align: left;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 650;
-
+  padding: 14px 18px;
+  border: 1px solid #d5e3d1;
+  border-left: 2px solid #ff9933;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #26332b;
   cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all .25s ease;
 }
 
 .public-showcase .ps-item:hover {
-  background: #f0f8ed;
   border-color: #138808;
-
-  transform: translateX(3px);
+  background: #eaf5e8;
 }
-
-/* ACTIVE SERVICE */
 
 .public-showcase .ps-item[aria-pressed="true"] {
   background: #138808;
   color: #ffffff;
-
   border-color: #138808;
   border-left-color: #ff9933;
-
-  box-shadow:
-    0 6px 18px rgba(19, 136, 8, 0.12);
+  box-shadow: 0 5px 15px rgba(19,136,8,.12);
 }
 
-/* SERVICE NUMBER */
-
 .public-showcase .ps-number {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  width: 34px;
-  height: 34px;
-
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-
-  background: #fff3e6;
-  color: #a65300;
-
   border-radius: 8px;
-
-  font-size: 12px;
-  font-weight: 750;
+  background: #fff3e6;
+  color: #a65d15;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .public-showcase
 .ps-item[aria-pressed="true"] .ps-number {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255,255,255,.18);
   color: #ffffff;
 }
 
 .public-showcase .ps-label {
   flex: 1;
-  min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .public-showcase .ps-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
+  font-size: 17px;
   color: #138808;
 }
 
@@ -251,373 +160,602 @@ const CSS = `
   color: #ffffff;
 }
 
-/* ==========================================
-   FEATURED INITIATIVE CARD
-========================================== */
+/* DESKTOP FEATURED CARD */
 
 .public-showcase .ps-card {
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-width: 0;
-
   background: #ffffff;
-
   border: 1px solid #ff9933;
-  border-bottom: 3px solid #138808;
-  border-radius: 22px;
-
+  border-bottom: 2px solid #138808;
+  border-radius: 20px;
   overflow: hidden;
-
-  box-shadow:
-    0 12px 35px rgba(19, 136, 8, 0.07);
+  box-shadow: 0 12px 30px rgba(19,136,8,.06);
 }
-
-/* IMAGE CONTAINER */
 
 .public-showcase .ps-photo {
   position: relative;
-
+  aspect-ratio: 2 / 1;
+  background: #eaf5e8;
   display: grid;
   place-items: center;
-
-  width: 100%;
-  height: 380px;
-
-  background: #edf5ea;
-
   overflow: hidden;
 }
 
 .public-showcase .ps-photo img {
-  display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
-  object-position: center;
-
-  border: none;
-  border-radius: 0;
-
-  transition: transform 0.5s ease;
+  display: block;
 }
 
-.public-showcase .ps-photo:hover img {
-  transform: scale(1.035);
-}
-
-/* IMAGE BADGE */
-
-.public-showcase .ps-image-badge {
+.public-showcase .ps-photo-badge {
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 16px;
+  left: 16px;
   z-index: 2;
-
-  padding: 9px 14px;
-
   background: #138808;
   color: #ffffff;
-
-  border-radius: 7px;
-
-  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-
-  text-transform: uppercase;
+  letter-spacing: .4px;
 }
 
-/* IMAGE FALLBACK */
-
 .public-showcase .ps-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  height: 100%;
-
-  padding: 25px;
-
-  color: #138808;
   text-align: center;
+  padding: 24px;
+  color: #138808;
 }
 
 .public-showcase .ps-placeholder svg {
-  margin-bottom: 15px;
+  width: 56px;
+  height: 56px;
+  display: block;
+  margin: 0 auto 12px;
 }
-
-/* ==========================================
-   CARD CONTENT
-========================================== */
 
 .public-showcase .ps-body {
-  padding: 28px 30px 20px;
-
-  min-width: 0;
-
-  animation: ps-showcase-enter 0.35s ease;
-}
-
-.public-showcase .ps-body .ps-kicker {
-  color: #a65300;
-
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 1.8px;
-
-  margin: 0 0 12px;
+  padding: 26px;
+  animation: ps-enter .35s ease;
 }
 
 .public-showcase .ps-body h3 {
-  color: #138808;
-
-  font-size: clamp(23px, 2.5vw, 32px);
-  font-weight: 750;
-  line-height: 1.3;
-
   margin: 0;
-
-  overflow-wrap: anywhere;
+  font-size: clamp(24px, 3vw, 30px);
+  color: #138808;
+  line-height: 1.25;
+  font-weight: 800;
 }
 
-.public-showcase .ps-card-accent {
-  width: 70px;
+.public-showcase .ps-body h3::after {
+  content: "";
+  display: block;
+  width: 62px;
   height: 3px;
-
-  margin: 16px 0;
-
-  border-radius: 5px;
-
+  margin-top: 16px;
   background: linear-gradient(
     to right,
     #ff9933 33.33%,
-    #e5e5e5 33.33%,
-    #e5e5e5 66.66%,
+    #dddddd 33.33%,
+    #dddddd 66.66%,
     #138808 66.66%
   );
 }
 
-.public-showcase .ps-description {
-  color: #555555;
-
-  font-size: 15px;
-  line-height: 1.8;
-
-  margin: 0;
-}
-
-/* ==========================================
-   SLIDER CONTROLS
-========================================== */
-
-.public-showcase .ps-footer {
-  padding: 0 30px 25px;
+.public-showcase
+.ps-body p:not(.ps-kicker) {
+  color: #58685e;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 16px 0 0;
 }
 
 .public-showcase .ps-controls {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-
-  gap: 10px;
-
-  padding-top: 18px;
-
-  border-top: 1px solid #dce8d8;
+  gap: 9px;
+  border-top: 1px solid #d5e3d1;
+  padding-top: 16px;
 }
 
 .public-showcase .ps-count {
   margin-right: auto;
-
-  color: #138808;
-
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-
-  font-variant-numeric: tabular-nums;
+  color: #138808;
 }
 
 .public-showcase .ps-controls button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  padding: 0;
-
+  border: 1px solid #138808;
   background: #138808;
   color: #ffffff;
-
-  border: 1px solid #138808;
   border-radius: 50%;
-
+  width: 38px;
+  height: 38px;
   cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
+  font: inherit;
+  font-size: 17px;
 }
 
 .public-showcase .ps-controls button:hover {
   background: #ff9933;
   border-color: #ff9933;
-  color: #222222;
-
-  transform: translateY(-2px);
+  color: #26332b;
 }
 
-.public-showcase .ps-controls button:disabled {
-  opacity: 0.4;
+/* ==========================================
+   MOBILE DESIGN HIDDEN ON DESKTOP
+========================================== */
+
+.public-showcase .ps18-mobile {
+  display: none !important;
+}
+
+/* ==========================================
+   DESIGN 18 - PREMIUM STACKED CAROUSEL
+========================================== */
+
+@media screen and (max-width: 767px) {
+
+  .public-showcase {
+    padding: 38px 0 32px !important;
+    overflow: hidden;
+    background: linear-gradient(
+      155deg,
+      #fff3e6 0%,
+      #ffffff 45%,
+      #eaf5e8 100%
+    ) !important;
+  }
+
+  .public-showcase .ps-shell {
+    width: 100% !important;
+    max-width: 520px !important;
+    padding: 0 20px !important;
+    margin: 0 auto !important;
+  }
+
+  /* SECTION HEADING */
+
+  .public-showcase .ps-kicker {
+    font-size: 10px !important;
+    letter-spacing: 1.1px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .public-showcase .ps-heading {
+    font-size: clamp(25px, 6.5vw, 34px) !important;
+    line-height: 1.22 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.6px !important;
+    color: #138808 !important;
+    margin: 0 !important;
+  }
+
+  .public-showcase .ps-heading::after {
+    width: 64px !important;
+    height: 3px !important;
+    margin-top: 14px !important;
+  }
+
+  .public-showcase .ps-intro {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    margin: 14px 0 26px !important;
+  }
+
+  /* HIDE DESKTOP GRID */
+
+  .public-showcase .ps18-desktop {
+    display: none !important;
+  }
+
+  /* SHOW MOBILE CAROUSEL */
+
+  .public-showcase .ps18-mobile {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  /* STACKED CARD WRAPPER */
+
+  .ps18-mobile .ps18-stack {
+    position: relative;
+    width: 100%;
+    padding-top: 20px;
+    isolation: isolate;
+    touch-action: pan-y;
+  }
+
+  /* BACKGROUND GREEN CARD */
+
+  .ps18-mobile .ps18-stack::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    background: #dcebd7;
+    border: 1px solid #c8ddc2;
+    border-radius: 20px;
+    z-index: -2;
+  }
+
+  /* BACKGROUND ORANGE CARD */
+
+  .ps18-mobile .ps18-stack::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: #fff3e6;
+    border: 1px solid #f0d8be;
+    border-radius: 20px;
+    z-index: -1;
+  }
+
+  /* MAIN FEATURED CARD */
+
+  .ps18-mobile .ps18-card {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #d5e3d1;
+    border-bottom: 2px solid #138808;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(19,136,8,.09);
+  }
+
+  /* MOBILE IMAGE */
+
+  .ps18-mobile .ps-photo {
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    background: #eaf5e8;
+    overflow: hidden;
+  }
+
+  .ps18-mobile .ps-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .ps18-mobile .ps-photo-badge {
+    top: 12px !important;
+    left: 12px !important;
+    font-size: 9px !important;
+    padding: 7px 10px !important;
+    border-radius: 5px !important;
+    background: #138808 !important;
+    color: #ffffff !important;
+  }
+
+  /* FEATURED CONTENT */
+
+  .ps18-mobile .ps18-content {
+    padding: 20px 18px 22px;
+    min-height: 150px;
+    animation: ps18-enter .35s ease;
+  }
+
+  .ps18-mobile .ps18-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a65d15;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+
+  .ps18-mobile .ps18-index {
+    color: #138808;
+    background: #eaf5e8;
+    padding: 5px 8px;
+    border-radius: 5px;
+    letter-spacing: 0;
+  }
+
+  .ps18-mobile .ps18-title {
+    font-size: clamp(22px, 5.8vw, 28px);
+    line-height: 1.25;
+    font-weight: 800;
+    color: #138808;
+    letter-spacing: -.4px;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+
+  /* TRICOLOR DIVIDER */
+
+  .ps18-mobile .ps18-line {
+    display: flex;
+    width: 54px;
+    height: 3px;
+    margin: 13px 0;
+    overflow: hidden;
+    border-radius: 3px;
+  }
+
+  .ps18-mobile .ps18-line span {
+    flex: 1;
+  }
+
+  .ps18-mobile .ps18-line span:nth-child(1) {
+    background: #ff9933;
+  }
+
+  .ps18-mobile .ps18-line span:nth-child(2) {
+    background: #dddddd;
+  }
+
+  .ps18-mobile .ps18-line span:nth-child(3) {
+    background: #138808;
+  }
+
+  .ps18-mobile .ps18-description {
+    color: #58685e;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* CAROUSEL NAVIGATION */
+
+  .ps18-mobile .ps18-navigation {
+    display: grid;
+    grid-template-columns:
+      44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 22px auto 0;
+  }
+
+  .ps18-mobile .ps18-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #138808;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #138808;
+    font: inherit;
+    font-size: 21px;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+
+  .ps18-mobile .ps18-nav-button--next {
+    background: #138808;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(19,136,8,.14);
+  }
+
+  .ps18-mobile .ps18-nav-button:active {
+    transform: scale(.94);
+  }
+
+  /* DYNAMIC SLIDE INDICATORS */
+
+  .ps18-mobile .ps18-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ps18-mobile .ps18-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .ps18-mobile .ps18-dot::after {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: #c5d7bf;
+    border-radius: 10px;
+    transition: all .25s ease;
+  }
+
+  .ps18-mobile
+  .ps18-dot[aria-current="true"]::after {
+    width: 16px;
+    height: 7px;
+    background: #138808;
+  }
+
+  /* COUNTER AND AUTOPLAY */
+
+  .ps18-mobile .ps18-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 0 0;
+    border-top: 1px solid #d5e3d1;
+  }
+
+  .ps18-mobile .ps18-counter {
+    color: #138808;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ps18-mobile .ps18-hint {
+    color: #65766c;
+    font-size: 11px;
+    text-align: center;
+    margin: 0;
+  }
+
+  .ps18-mobile .ps18-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #ffffff;
+    color: #138808;
+    border: 1px solid #d5e3d1;
+    border-radius: 50%;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  /* SELECT ANY INITIATIVE */
+
+  .ps18-mobile .ps18-selector {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .ps18-mobile .ps18-selector label {
+    display: block;
+    color: #58685e;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .ps18-mobile .ps18-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #d5e3d1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #138808;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media screen and (max-width: 375px) {
+
+  .public-showcase {
+    padding: 30px 0 26px !important;
+  }
+
+  .public-showcase .ps-shell {
+    padding: 0 14px !important;
+  }
+
+  .public-showcase .ps-heading {
+    font-size: 25px !important;
+  }
+
+  .public-showcase .ps-intro {
+    font-size: 12px !important;
+    margin-bottom: 22px !important;
+  }
+
+  .ps18-mobile .ps18-content {
+    padding: 16px 14px 18px;
+  }
+
+  .ps18-mobile .ps18-title {
+    font-size: 22px;
+  }
+
+  .ps18-mobile .ps18-description {
+    font-size: 12px;
+  }
+
+  .ps18-mobile .ps18-navigation {
+    gap: 6px;
+  }
+
+  .ps18-mobile .ps18-dot {
+    width: 16px;
+  }
+
+  .ps18-mobile .ps18-hint {
+    font-size: 10px;
+  }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY AND ANIMATION
+========================================== */
+
+.public-showcase button:disabled {
+  opacity: .4;
   cursor: default;
-  transform: none;
 }
 
-.public-showcase button:focus-visible {
-  outline: 3px solid #ff9933;
+.public-showcase button:focus-visible,
+.public-showcase select:focus-visible {
+  outline: 2px solid #138808;
   outline-offset: 3px;
 }
 
-/* SLIDE ANIMATION */
-
-@keyframes ps-showcase-enter {
-
+@keyframes ps-enter {
   from {
-    opacity: 0.4;
+    opacity: .4;
     transform: translateY(6px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 1100px) {
-
-  .public-showcase {
-    padding: 50px 0;
+@keyframes ps18-enter {
+  from {
+    opacity: .5;
+    transform: translateY(5px);
   }
-
-  .public-showcase .ps-shell {
-    padding: 0 30px;
-  }
-
-  .public-showcase .ps-grid {
-    gap: 22px;
-  }
-
-  .public-showcase .ps-photo {
-    height: 330px;
-  }
-
-  .public-showcase .ps-item {
-    padding: 14px;
-    gap: 10px;
-    font-size: 14px;
-  }
-
-  .public-showcase .ps-body {
-    padding: 24px 24px 20px;
-  }
-
-  .public-showcase .ps-footer {
-    padding: 0 24px 22px;
-  }
-}
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  .public-showcase {
-    padding: 40px 0;
-  }
-
-  .public-showcase .ps-shell {
-    padding: 0 20px;
-  }
-
-  .public-showcase .ps-header {
-    margin-bottom: 25px;
-  }
-
-  .public-showcase .ps-heading {
-    font-size: 30px;
-  }
-
-  .public-showcase .ps-intro {
-    font-size: 15px;
-  }
-
-  .public-showcase .ps-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
-  }
-
-  .public-showcase .ps-list {
-    max-height: 300px;
-    overflow-y: auto;
-    padding: 3px;
-  }
-
-  .public-showcase .ps-item {
-    min-height: 58px;
-  }
-
-  .public-showcase .ps-photo {
-    height: 300px;
-  }
-
-  .public-showcase .ps-card {
-    border-radius: 18px;
-  }
-
-  .public-showcase .ps-body {
-    padding: 22px 20px 18px;
-  }
-
-  .public-showcase .ps-footer {
-    padding: 0 20px 20px;
-  }
-}
-
-@media (max-width: 480px) {
-
-  .public-showcase .ps-shell {
-    padding: 0 16px;
-  }
-
-  .public-showcase .ps-photo {
-    height: 240px;
-  }
-
-  .public-showcase .ps-body h3 {
-    font-size: 23px;
-  }
-
-  .public-showcase .ps-controls button {
-    width: 38px;
-    height: 38px;
-  }
-
-  .public-showcase .ps-image-badge {
-    top: 12px;
-    left: 12px;
-    font-size: 10px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -627,6 +765,7 @@ const CSS = `
     animation: none !important;
     transition: none !important;
   }
+
 }
 
 `;
@@ -661,19 +800,16 @@ function describe(name: string) {
     return 'Public infrastructure and local development.';
   }
 
-  if (/farmer|agriculture/i.test(name)) {
-    return 'Agricultural development, farmer welfare and rural livelihoods.';
-  }
-
   if (/welfare/i.test(name)) {
     return 'Social welfare and inclusive community development.';
   }
 
   return 'Public service, governance and community development in Telangana.';
+
 }
 
 /* ==========================================
-   INITIATIVE IMAGE COMPONENT
+   INITIATIVE PHOTO COMPONENT
 ========================================== */
 
 function InitiativePhoto({
@@ -690,6 +826,10 @@ function InitiativePhoto({
 
     <div className="ps-photo">
 
+      <span className="ps-photo-badge">
+        PUBLIC INITIATIVE
+      </span>
+
       {src && !failed ? (
 
         <img
@@ -697,6 +837,7 @@ function InitiativePhoto({
           alt={name}
           loading="lazy"
           decoding="async"
+          draggable={false}
           onError={() => setFailed(true)}
         />
 
@@ -704,53 +845,65 @@ function InitiativePhoto({
 
         <div className="ps-placeholder">
 
-          <ImageIcon
-            size={60}
-            strokeWidth={1.5}
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
             aria-hidden="true"
-          />
+          >
 
-          <span>Initiative photograph</span>
+            <path d="M8 24L32 10L56 24H8ZM12 52H52M8 56H56M16 28V48M27 28V48M37 28V48M48 28V48" />
+
+          </svg>
+
+          Initiative photograph
 
         </div>
 
       )}
 
-      <span className="ps-image-badge">
-        Public Initiative
-      </span>
-
     </div>
 
   );
+
 }
 
 /* ==========================================
-   MAIN HOME SERVICES COMPONENT
+   MAIN COMPONENT
 ========================================== */
 
 export default function HomeServicesStrip({
-
   services = EMPTY,
   images = PHOTOS,
   autoplay = true,
   intervalMs = 6000,
-
 }: Props) {
 
+  /* DYNAMIC ADMIN SERVICES */
+
   const names = (
-    Array.isArray(services) ? services : []
+    Array.isArray(services)
+      ? services
+      : []
   )
     .filter(
       (name): name is string =>
         typeof name === 'string' &&
-        Boolean(name.trim())
+        !!name.trim()
     )
-    .map(name => name.trim());
+    .map(name => name.trim())
+.filter(
+  name =>
+    name.toLowerCase() !==
+    'bjp organizational activities'
+);
 
   const signature = JSON.stringify(names);
 
   const count = names.length;
+
+  /* CAROUSEL STATE */
 
   const [active, setActive] = useState(0);
 
@@ -761,6 +914,11 @@ export default function HomeServicesStrip({
   const [hovered, setHovered] = useState(false);
 
   const [reduced, setReduced] = useState(false);
+
+  const touchStart = useRef<{
+    x: number;
+    y: number;
+  } | null>(null);
 
   /* RESET WHEN ADMIN SERVICES CHANGE */
 
@@ -779,9 +937,7 @@ export default function HomeServicesStrip({
     );
 
     const update = () => {
-
       setReduced(media.matches);
-
     };
 
     update();
@@ -789,14 +945,12 @@ export default function HomeServicesStrip({
     media.addEventListener('change', update);
 
     return () => {
-
       media.removeEventListener('change', update);
-
     };
 
   }, []);
 
-  /* AUTOMATIC SLIDESHOW */
+  /* AUTOPLAY FUNCTIONALITY */
 
   useEffect(() => {
 
@@ -815,18 +969,14 @@ export default function HomeServicesStrip({
 
       if (!document.hidden) {
 
-        setActive(
-          current => (current + 1) % count
-        );
+        setActive(i => (i + 1) % count);
 
       }
 
     }, Math.max(4000, intervalMs));
 
     return () => {
-
       window.clearInterval(timer);
-
     };
 
   }, [
@@ -840,9 +990,7 @@ export default function HomeServicesStrip({
     active,
   ]);
 
-  if (!count) {
-    return null;
-  }
+  if (!count) return null;
 
   const index = active % count;
 
@@ -850,18 +998,34 @@ export default function HomeServicesStrip({
 
   const src = images?.[name];
 
-  /* PREVIOUS AND NEXT SLIDE */
+  const formatNumber = (value: number) =>
+    String(value).padStart(2, '0');
+
+  /* PREVIOUS AND NEXT */
 
   const move = (step: number) => {
 
     setPaused(true);
 
     setActive(
-      current =>
-        (current + step + count) % count
+      i => (i + step + count) % count
     );
 
   };
+
+  /* SELECT INITIATIVE */
+
+  const selectInitiative = (i: number) => {
+
+    setActive(i);
+
+    setPaused(true);
+
+  };
+
+  /* ==========================================
+     COMPONENT MARKUP
+  ========================================== */
 
   return (
 
@@ -869,11 +1033,28 @@ export default function HomeServicesStrip({
       className="public-showcase"
       aria-label="Public services and development initiatives"
 
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => {
+
+        if (
+          window.matchMedia('(hover: hover)').matches
+        ) {
+          setHovered(true);
+        }
+
+      }}
 
       onMouseLeave={() => setHovered(false)}
 
-      onFocusCapture={() => setFocused(true)}
+      onFocusCapture={event => {
+
+        if (
+          event.target instanceof HTMLElement &&
+          event.target.matches(':focus-visible')
+        ) {
+          setFocused(true);
+        }
+
+      }}
 
       onBlurCapture={event => {
 
@@ -882,9 +1063,7 @@ export default function HomeServicesStrip({
             event.relatedTarget as Node | null
           )
         ) {
-
           setFocused(false);
-
         }
 
       }}
@@ -894,9 +1073,9 @@ export default function HomeServicesStrip({
 
       <div className="ps-shell">
 
-        {/* SECTION HEADING */}
+        {/* SECTION HEADER */}
 
-        <header className="ps-header">
+        <header>
 
           <p className="ps-kicker">
             Public Service &amp; Governance
@@ -906,11 +1085,6 @@ export default function HomeServicesStrip({
             Public Services &amp; Development Initiatives
           </h2>
 
-          <div
-            className="ps-accent"
-            aria-hidden="true"
-          />
-
           <p className="ps-intro">
             Explore public welfare, community
             development and governance initiatives
@@ -919,11 +1093,13 @@ export default function HomeServicesStrip({
 
         </header>
 
-        {/* MAIN GRID */}
+        {/* =====================================
+            DESKTOP LAYOUT
+        ===================================== */}
 
-        <div className="ps-grid">
+        <div className="ps-grid ps18-desktop">
 
-          {/* LEFT SIDE SERVICES */}
+          {/* SERVICE LIST */}
 
           <div
             className="ps-list"
@@ -933,43 +1109,26 @@ export default function HomeServicesStrip({
             {names.map((title, i) => (
 
               <button
-
                 key={title + i}
-
                 type="button"
-
                 className="ps-item"
-
                 aria-pressed={i === index}
-
-                onClick={() => {
-
-                  setActive(i);
-
-                  setPaused(true);
-
-                }}
+                onClick={() => selectInitiative(i)}
               >
 
                 <span className="ps-number">
-
-                  {String(i + 1).padStart(2, '0')}
-
+                  {formatNumber(i + 1)}
                 </span>
 
                 <span className="ps-label">
-
                   {title}
-
                 </span>
 
                 <span
                   className="ps-arrow"
                   aria-hidden="true"
                 >
-
-                  <ArrowUpRight size={19} />
-
+                  ↗
                 </span>
 
               </button>
@@ -978,21 +1137,15 @@ export default function HomeServicesStrip({
 
           </div>
 
-          {/* RIGHT SIDE FEATURED CARD */}
+          {/* DESKTOP FEATURED CARD */}
 
           <article className="ps-card">
 
             <InitiativePhoto
-
               key={name + src}
-
               src={src}
-
               name={name}
-
             />
-
-            {/* CARD CONTENT */}
 
             <div
               className="ps-body"
@@ -1000,113 +1153,71 @@ export default function HomeServicesStrip({
             >
 
               <p className="ps-kicker">
-
                 Featured Initiative
-
               </p>
 
               <h3>{name}</h3>
 
-              <div
-                className="ps-card-accent"
-                aria-hidden="true"
-              />
-
-              <p className="ps-description">
-
-                {describe(name)}
-
-              </p>
+              <p>{describe(name)}</p>
 
             </div>
 
-            {/* SLIDER NAVIGATION */}
-
-            <div className="ps-footer">
+            <div
+              className="ps-body"
+              style={{ paddingTop: 0 }}
+            >
 
               <div className="ps-controls">
 
                 <span className="ps-count">
 
-                  {String(index + 1).padStart(2, '0')}
-
+                  {formatNumber(index + 1)}
                   {' / '}
-
-                  {String(count).padStart(2, '0')}
+                  {formatNumber(count)}
 
                 </span>
 
-                {/* PREVIOUS BUTTON */}
-
                 <button
-
                   type="button"
-
                   aria-label="Previous initiative"
-
                   disabled={count < 2}
-
                   onClick={() => move(-1)}
-
                 >
-
-                  <ArrowLeft size={18} />
-
+                  ←
                 </button>
-
-                {/* NEXT BUTTON */}
 
                 <button
-
                   type="button"
-
                   aria-label="Next initiative"
-
                   disabled={count < 2}
-
                   onClick={() => move(1)}
-
                 >
-
-                  <ArrowRight size={18} />
-
+                  →
                 </button>
 
-                {/* PLAY AND PAUSE BUTTON */}
+                {autoplay && !reduced && count > 1 && (
 
-                {autoplay &&
-                  !reduced &&
-                  count > 1 && (
+                  <button
+                    type="button"
+                    aria-label={
+                      paused
+                        ? 'Play rotation'
+                        : 'Pause rotation'
+                    }
+                    onClick={() => {
 
-                    <button
+                      setFocused(false);
 
-                      type="button"
+                      setPaused(p => !p);
 
-                      aria-label={
-                        paused
-                          ? 'Play rotation'
-                          : 'Pause rotation'
-                      }
+                    }}
+                  >
 
-                      onClick={() =>
-                        setPaused(current => !current)
-                      }
+                    {paused ? '▶' : 'Ⅱ'}
 
-                    >
+                  </button>
 
-                      {paused ? (
-
-                        <Play size={17} />
-
-                      ) : (
-
-                        <Pause size={17} />
-
-                      )}
-
-                    </button>
-
-                  )}
+                )}
 
               </div>
 
@@ -1116,9 +1227,257 @@ export default function HomeServicesStrip({
 
         </div>
 
+        {/* =====================================
+            DESIGN 18 - MOBILE STACKED CAROUSEL
+        ===================================== */}
+
+        <div className="ps18-mobile">
+
+          {/* STACKED CARD */}
+
+          <div
+            className="ps18-stack"
+
+            onTouchStart={event => {
+
+              const touch = event.touches[0];
+
+              touchStart.current = {
+                x: touch.clientX,
+                y: touch.clientY,
+              };
+
+            }}
+
+            onTouchEnd={event => {
+
+              const start = touchStart.current;
+
+              touchStart.current = null;
+
+              if (!start || count < 2) return;
+
+              const touch = event.changedTouches[0];
+
+              if (!touch) return;
+
+              const dx = touch.clientX - start.x;
+
+              const dy = touch.clientY - start.y;
+
+              if (
+                Math.abs(dx) > 45 &&
+                Math.abs(dx) > Math.abs(dy) * 1.3
+              ) {
+
+                move(dx < 0 ? 1 : -1);
+
+              }
+
+            }}
+
+            onTouchCancel={() => {
+
+              touchStart.current = null;
+
+            }}
+          >
+
+            <article className="ps18-card">
+
+              {/* EXISTING DYNAMIC IMAGE */}
+
+              <InitiativePhoto
+                key={'mobile-' + name + src}
+                src={src}
+                name={name}
+              />
+
+              {/* FEATURED INITIATIVE CONTENT */}
+
+              <div
+                className="ps18-content"
+                key={'content-' + name}
+              >
+
+                <div className="ps18-eyebrow">
+
+                  <span className="ps18-index">
+                    {formatNumber(index + 1)}
+                  </span>
+
+                  Featured Initiative
+
+                </div>
+
+                <h3 className="ps18-title">
+                  {name}
+                </h3>
+
+                <div
+                  className="ps18-line"
+                  aria-hidden="true"
+                >
+
+                  <span />
+
+                  <span />
+
+                  <span />
+
+                </div>
+
+                <p className="ps18-description">
+                  {describe(name)}
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+          {/* MOBILE CAROUSEL NAVIGATION */}
+
+          <div className="ps18-navigation">
+
+            <button
+              type="button"
+              className="ps18-nav-button"
+              aria-label="Previous initiative"
+              disabled={count < 2}
+              onClick={() => move(-1)}
+            >
+              ←
+            </button>
+
+            {/* DYNAMIC DOT INDICATORS */}
+
+            <div
+              className="ps18-dots"
+              aria-label="Choose initiative"
+            >
+
+              {names.map((title, i) => (
+
+                <button
+                  key={'dot-' + title + i}
+                  type="button"
+                  className="ps18-dot"
+                  aria-label={`Show ${title}`}
+                  aria-current={i === index}
+                  onClick={() => selectInitiative(i)}
+                />
+
+              ))}
+
+            </div>
+
+            <button
+              type="button"
+              className="ps18-nav-button ps18-nav-button--next"
+              aria-label="Next initiative"
+              disabled={count < 2}
+              onClick={() => move(1)}
+            >
+              →
+            </button>
+
+          </div>
+
+          {/* COUNTER AND AUTOPLAY CONTROL */}
+
+          <div className="ps18-footer">
+
+            <span className="ps18-counter">
+
+              {formatNumber(index + 1)}
+              {' / '}
+              {formatNumber(count)}
+
+            </span>
+
+            <p className="ps18-hint">
+
+              {count > 1
+                ? 'Swipe to explore initiatives'
+                : 'Featured initiative'}
+
+            </p>
+
+            {autoplay && !reduced && count > 1 && (
+
+              <button
+                type="button"
+                className="ps18-play"
+                aria-label={
+                  paused
+                    ? 'Play rotation'
+                    : 'Pause rotation'
+                }
+                onClick={() => {
+
+                  setFocused(false);
+
+                  setPaused(p => !p);
+
+                }}
+              >
+
+                {paused ? '▶' : 'Ⅱ'}
+
+              </button>
+
+            )}
+
+          </div>
+
+          {/* DIRECT SERVICE SELECTION */}
+
+          <div className="ps18-selector">
+
+            <label htmlFor="ps18-service-select">
+              Explore all {count} initiatives
+            </label>
+
+            <select
+              id="ps18-service-select"
+              className="ps18-select"
+              value={index}
+              onChange={event => {
+
+                selectInitiative(
+                  Number(event.target.value)
+                );
+
+              }}
+            >
+
+              {names.map((title, i) => (
+
+                <option
+                  key={'option-' + title + i}
+                  value={i}
+                >
+
+                  {formatNumber(i + 1)}
+                  {' — '}
+                  {title}
+
+                </option>
+
+              ))}
+
+            </select>
+
+          </div>
+
+        </div>
+
       </div>
 
     </section>
 
   );
+
 }
